@@ -48,6 +48,16 @@ MOCK_INSUMOS: Dict[str, Insumo] = {
         costo_unitario=8.00,
         descripcion="Taza sensible al calor"
     ),
+    "22222222-2222-2222-2222-222222222205": Insumo(
+        id="22222222-2222-2222-2222-222222222205",
+        codigo="INS-CAJ-01",
+        nombre="Caja Cartón Microcorrugado Taza",
+        unidad_medida="UND",
+        stock_actual=40.0,
+        stock_minimo=15.0,
+        costo_unitario=1.20,
+        descripcion="Empaque protector individual para taza"
+    ),
     "22222222-2222-2222-2222-222222222206": Insumo(
         id="22222222-2222-2222-2222-222222222206",
         codigo="INS-POL-01",
