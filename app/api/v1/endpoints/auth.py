@@ -25,6 +25,15 @@ def get_current_user_id(credentials: HTTPAuthorizationCredentials = Depends(secu
         )
     return payload["sub"]
 
+def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security_scheme)):
+    """Dependency flexible que retorna el usuario autenticado o None si es consulta local."""
+    if not credentials:
+        return None
+    payload = decode_access_token(credentials.credentials)
+    if not payload or "sub" not in payload:
+        return None
+    return type("UsuarioAuth", (), {"id": payload["sub"], "rol": payload.get("rol", "OPERADOR")})()
+
 @router.post("/login", response_model=TokenResponse, summary="Iniciar Sesión")
 def login(request: LoginRequest):
     """Inicia sesión con correo y contraseña, retornando token JWT y rol."""
